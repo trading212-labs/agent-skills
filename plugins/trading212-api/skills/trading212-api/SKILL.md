@@ -414,7 +414,7 @@ curl -X POST -H "Authorization: $T212_AUTH_HEADER" \
 | -------------- | ------ | -------- | ------------------------------------------ |
 | `ticker`       | string | Yes      | Instrument ticker                          |
 | `quantity`     | number | Yes      | Positive for buy, negative for sell        |
-| `stopPrice`    | number | Yes      | Trigger price (based on Last Traded Price) |
+| `stopPrice`    | number | Yes      | Trigger price (regular hours: ask >= stopPrice for buy, bid <= stopPrice for sell) |
 | `timeValidity` | string | No       | `DAY` (default) or `GOOD_TILL_CANCEL`      |
 
 ### Place Stop-Limit Order
@@ -434,7 +434,7 @@ curl -X POST -H "Authorization: $T212_AUTH_HEADER" \
 | -------------- | ------ | -------- | ------------------------------------- |
 | `ticker`       | string | Yes      | Instrument ticker                     |
 | `quantity`     | number | Yes      | Positive for buy, negative for sell   |
-| `stopPrice`    | number | Yes      | Trigger price to activate limit order |
+| `stopPrice`    | number | Yes      | Trigger price to activate limit order (regular hours: ask >= stopPrice for buy, bid <= stopPrice for sell) |
 | `limitPrice`   | number | Yes      | Limit price for the resulting order   |
 | `timeValidity` | string | No       | `DAY` (default) or `GOOD_TILL_CANCEL` |
 
